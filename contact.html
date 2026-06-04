@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — VeloForge Bike Tools</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    /* Contact-specific styles */
+    .contact-hero {
+      padding: calc(var(--nav-h) + 4rem) 5% 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 20%, rgba(232,75,26,.12), transparent);
+      pointer-events: none;
+    }
+    .contact-hero .section-tag { display: block; margin-bottom: .6rem; }
+    .contact-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      line-height: .95; letter-spacing: .04em;
+      color: var(--light);
+      margin-bottom: 1rem;
+    }
+    .contact-hero p {
+      font-size: 1rem; color: var(--muted); max-width: 480px; margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .contact-body {
+      padding: 4rem 5% 6rem;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Info */
+    .contact-info h2 {
+      font-family: var(--font-display);
+      font-size: 2rem; letter-spacing: .05em;
+      color: var(--light); margin-bottom: 1.5rem;
+    }
+    .info-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+    .info-item__icon {
+      font-size: 1.5rem; flex-shrink: 0;
+      background: var(--mid); border-radius: 8px;
+      padding: .5rem; line-height: 1;
+    }
+    .info-item__label {
+      font-size: .7rem; font-weight: 700;
+      letter-spacing: .15em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: .2rem;
+    }
+    .info-item__value { font-size: .92rem; color: var(--light); line-height: 1.5; }
+
+    .social-links { display: flex; gap: .8rem; margin-top: 2rem; }
+    .social-link {
+      background: var(--mid);
+      border: 1px solid rgba(245,241,236,.1);
+      color: var(--muted);
+      font-size: .78rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: .5rem 1rem; border-radius: 40px;
+      transition: all .2s;
+    }
+    .social-link:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* Form */
+    .contact-form {
+      background: var(--dark);
+      border: 1px solid rgba(245,241,236,.07);
+      border-radius: 12px;
+      padding: 2.5rem;
+    }
+    .contact-form h2 {
+      font-family: var(--font-display);
+      font-size: 1.8rem; letter-spacing: .05em;
+      color: var(--light); margin-bottom: 2rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1.2rem; }
+    .form-group label {
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: .15em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--mid);
+      border: 1.5px solid rgba(245,241,236,.1);
+      border-radius: var(--radius);
+      color: var(--light);
+      font-family: var(--font-body);
+      font-size: .92rem;
+      padding: .75rem 1rem;
+      outline: none;
+      transition: border-color .2s;
+      width: 100%;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(154,143,135,.5); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--orange); }
+    .form-group select { cursor: pointer; }
+    .form-group select option { background: var(--mid); }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+
+    .form-submit { margin-top: .5rem; }
+    .form-success {
+      display: none;
+      text-align: center; padding: 2rem 1rem;
+    }
+    .form-success__icon { font-size: 3rem; margin-bottom: 1rem; }
+    .form-success h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem; color: var(--light);
+      letter-spacing: .05em; margin-bottom: .5rem;
+    }
+    .form-success p { color: var(--muted); font-size: .9rem; }
+
+    @media (max-width: 860px) {
+      .contact-body { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav__logo"><a href="index.html" style="color:inherit">VELO<span>FORGE</span></a></div>
+    <ul class="nav__links">
+      <li><a href="index.html#tools">Tools</a></li>
+      <li><a href="index.html#products">Shop</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="contact.html" class="nav__cta">Contact</a></li>
+    </ul>
+    <button class="nav__burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html#tools">Tools</a></li>
+      <li><a href="index.html#products">Shop</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="contact-hero">
+    <span class="section-tag">Get In Touch</span>
+    <h1>Let's Talk<br/><em style="color:var(--orange)">Bikes.</em></h1>
+    <p>Whether you need help choosing a tool or want to know more about our products — we're here for it.</p>
+  </section>
+
+  <!-- BODY -->
+  <div class="contact-body">
+
+    <!-- INFO -->
+    <aside class="contact-info">
+      <h2>How To Reach Us</h2>
+
+      <div class="info-item">
+        <div class="info-item__icon">📍</div>
+        <div>
+          <p class="info-item__label">Address</p>
+          <p class="info-item__value">12 Spoke Street, Cycling Quarter<br/>Chennai, Tamil Nadu 600001</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-item__icon">📞</div>
+        <div>
+          <p class="info-item__label">Phone</p>
+          <p class="info-item__value">+91 98400 12345</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-item__icon">✉️</div>
+        <div>
+          <p class="info-item__label">Email</p>
+          <p class="info-item__value">hello@veloforge.in</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-item__icon">🕐</div>
+        <div>
+          <p class="info-item__label">Workshop Hours</p>
+          <p class="info-item__value">Mon–Sat: 9am – 7pm<br/>Sunday: 10am – 4pm</p>
+        </div>
+      </div>
+
+      <div class="social-links">
+        <a href="#" class="social-link">Instagram</a>
+        <a href="#" class="social-link">Facebook</a>
+        <a href="#" class="social-link">YouTube</a>
+      </div>
+    </aside>
+
+    <!-- FORM -->
+    <div class="contact-form">
+      <h2>Send Us A Message</h2>
+
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="Arjun" required/>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Kumar" required/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="arjun@email.com" required/>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+91 98765 43210"/>
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <select id="subject">
+            <option value="">Select a topic…</option>
+            <option>Product Enquiry</option>
+            <option>Order Support</option>
+            <option>Warranty Claim</option>
+            <option>Workshop Booking</option>
+            <option>Trade / Wholesale</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell us how we can help…" required></textarea>
+        </div>
+
+        <div class="form-submit">
+          <button type="submit" class="btn btn--primary" style="width:100%">Send Message</button>
+        </div>
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        <div class="form-success__icon">✅</div>
+        <h3>Message Sent!</h3>
+        <p>We'll get back to you within 24 hours. Keep riding!</p>
+        <br/>
+        <a href="index.html" class="btn btn--ghost">Back to Home</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__logo">VELO<span>FORGE</span></div>
+    <p class="footer__tagline">Built for the ride. Every ride.</p>
+    <div class="footer__links">
+      <a href="index.html">Home</a>
+      <a href="index.html#products">Shop</a>
+      <a href="index.html#about">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p class="footer__copy">© 2026 VeloForge. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile nav
+    const burger = document.getElementById("burger");
+    const mobileMenu = document.getElementById("mobileMenu");
+    burger.addEventListener("click", () => {
+      mobileMenu.classList.toggle("open");
+      mobileMenu.style.display = mobileMenu.classList.contains("open") ? "block" : "none";
+    });
+
+    // Form submit
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      this.style.display = "none";
+      document.getElementById("formSuccess").style.display = "block";
+    });
+
+    // Nav scroll
+    window.addEventListener("scroll", () => {
+      const nav = document.querySelector(".nav");
+      nav.style.background = window.scrollY > 50
+        ? "rgba(14,13,12,.98)" : "rgba(14,13,12,.92)";
+    });
+  </script>
+</body>
+</html>

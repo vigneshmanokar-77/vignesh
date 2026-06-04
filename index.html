@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VeloForge — Bike Tools</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav__logo">VELO<span>FORGE</span></div>
+    <ul class="nav__links">
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#products">Shop</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="contact.html" class="nav__cta">Contact</a></li>
+    </ul>
+    <button class="nav__burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#tools" onclick="closeMobile()">Tools</a></li>
+      <li><a href="#products" onclick="closeMobile()">Shop</a></li>
+      <li><a href="#about" onclick="closeMobile()">About</a></li>
+      <li><a href="contact.html" onclick="closeMobile()">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero__bg">
+      <div class="hero__circle hero__circle--1"></div>
+      <div class="hero__circle hero__circle--2"></div>
+      <div class="hero__gear" id="gearAnim">&#9881;</div>
+    </div>
+    <div class="hero__content">
+      <p class="hero__eyebrow">Precision Engineered</p>
+      <h1 class="hero__title">
+        Tools Built<br/>For The<br/><em>Ride.</em>
+      </h1>
+      <p class="hero__sub">Professional-grade bike tools for mechanics, racers, and weekend warriors. Every wrench. Every torque. Every ride.</p>
+      <div class="hero__actions">
+        <a href="#products" class="btn btn--primary">Shop Now</a>
+        <a href="#tools" class="btn btn--ghost">Explore Tools</a>
+      </div>
+    </div>
+    <div class="hero__wheel" id="wheel">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#e84b1a" stroke-width="6"/>
+        <circle cx="100" cy="100" r="12" fill="#e84b1a"/>
+        <!-- spokes -->
+        <line x1="100" y1="12" x2="100" y2="88" stroke="#e84b1a" stroke-width="2.5"/>
+        <line x1="100" y1="112" x2="100" y2="188" stroke="#e84b1a" stroke-width="2.5"/>
+        <line x1="12" y1="100" x2="88" y2="100" stroke="#e84b1a" stroke-width="2.5"/>
+        <line x1="112" y1="100" x2="188" y2="100" stroke="#e84b1a" stroke-width="2.5"/>
+        <line x1="27" y1="27" x2="87" y2="87" stroke="#e84b1a" stroke-width="2.5"/>
+        <line x1="113" y1="113" x2="173" y2="173" stroke="#e84b1a" stroke-width="2.5"/>
+        <line x1="173" y1="27" x2="113" y2="87" stroke="#e84b1a" stroke-width="2.5"/>
+        <line x1="87" y1="113" x2="27" y2="173" stroke="#e84b1a" stroke-width="2.5"/>
+        <circle cx="100" cy="100" r="55" fill="none" stroke="#e84b1a33" stroke-width="1.5" stroke-dasharray="8 4"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker__track" id="tickerTrack">
+      <span>Free shipping over ₹999</span><span>★</span>
+      <span>Professional Grade Tools</span><span>★</span>
+      <span>1-Year Warranty</span><span>★</span>
+      <span>30-Day Returns</span><span>★</span>
+      <span>Expert Support</span><span>★</span>
+      <span>Free shipping over ₹999</span><span>★</span>
+      <span>Professional Grade Tools</span><span>★</span>
+      <span>1-Year Warranty</span><span>★</span>
+      <span>30-Day Returns</span><span>★</span>
+      <span>Expert Support</span><span>★</span>
+    </div>
+  </div>
+
+  <!-- TOOLS SECTION -->
+  <section class="tools" id="tools">
+    <div class="section-header">
+      <span class="section-tag">Categories</span>
+      <h2>Find Your Tool</h2>
+    </div>
+    <div class="tools__grid">
+      <div class="tool-card" data-filter="wrench">
+        <div class="tool-card__icon">🔧</div>
+        <h3>Wrenches</h3>
+        <p>Hex, torque, and cone wrenches for every bolt on your bike.</p>
+        <a href="#products" class="tool-card__link">Browse →</a>
+      </div>
+      <div class="tool-card" data-filter="chain">
+        <div class="tool-card__icon">⛓️</div>
+        <h3>Chain Tools</h3>
+        <p>Chain breakers, wear indicators, and master link pliers.</p>
+        <a href="#products" class="tool-card__link">Browse →</a>
+      </div>
+      <div class="tool-card" data-filter="pump">
+        <div class="tool-card__icon">💨</div>
+        <h3>Pumps & Pressure</h3>
+        <p>Floor pumps, mini pumps, and digital gauges for precise inflation.</p>
+        <a href="#products" class="tool-card__link">Browse →</a>
+      </div>
+      <div class="tool-card" data-filter="stand">
+        <div class="tool-card__icon">🏗️</div>
+        <h3>Work Stands</h3>
+        <p>Stable, adjustable repair stands for home garage to pro workshop.</p>
+        <a href="#products" class="tool-card__link">Browse →</a>
+      </div>
+      <div class="tool-card" data-filter="wheel">
+        <div class="tool-card__icon">⚙️</div>
+        <h3>Wheel Tools</h3>
+        <p>Truing stands, spoke wrenches, and hub tools.</p>
+        <a href="#products" class="tool-card__link">Browse →</a>
+      </div>
+      <div class="tool-card" data-filter="brake">
+        <div class="tool-card__icon">🛑</div>
+        <h3>Brake & Cable</h3>
+        <p>Cable cutters, housing tools, and brake bleed kits.</p>
+        <a href="#products" class="tool-card__link">Browse →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <div class="section-header">
+      <span class="section-tag">Shop</span>
+      <h2>Featured Products</h2>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-cat="all">All</button>
+      <button class="filter-btn" data-cat="wrench">Wrenches</button>
+      <button class="filter-btn" data-cat="chain">Chain</button>
+      <button class="filter-btn" data-cat="pump">Pumps</button>
+      <button class="filter-btn" data-cat="stand">Stands</button>
+    </div>
+
+    <div class="products__grid" id="productsGrid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about__text">
+      <span class="section-tag">Our Story</span>
+      <h2>Forged From A Passion For Cycling</h2>
+      <p>VeloForge was founded by a group of obsessive cyclists who were tired of tools that quit before their rides did. Every product we carry is tested on real bikes, in real conditions.</p>
+      <p>We partner with the world's best manufacturers to bring professional-grade equipment to every level of rider — from the weekend commuter to the competitive racer.</p>
+      <a href="contact.html" class="btn btn--primary">Get In Touch</a>
+    </div>
+    <div class="about__stats">
+      <div class="stat">
+        <span class="stat__num" data-target="12000">0</span>
+        <span class="stat__label">Tools Sold</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num" data-target="98">0</span>
+        <span class="stat__label">% Satisfaction</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num" data-target="6">0</span>
+        <span class="stat__label">Years Trading</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num" data-target="340">0</span>
+        <span class="stat__label">Products</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer__header">
+      <h3>Your Cart</h3>
+      <button id="closeCart">✕</button>
+    </div>
+    <div class="cart-drawer__items" id="cartItems">
+      <p class="cart-empty">Your cart is empty.</p>
+    </div>
+    <div class="cart-drawer__footer">
+      <div class="cart-total">Total: <strong id="cartTotal">₹0</strong></div>
+      <button class="btn btn--primary" style="width:100%">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- CART BUTTON -->
+  <button class="cart-fab" id="cartFab">
+    🛒 <span class="cart-fab__count" id="cartCount">0</span>
+  </button>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__logo">VELO<span>FORGE</span></div>
+    <p class="footer__tagline">Built for the ride. Every ride.</p>
+    <div class="footer__links">
+      <a href="index.html">Home</a>
+      <a href="#products">Shop</a>
+      <a href="#about">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p class="footer__copy">© 2026 VeloForge. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
